@@ -14,6 +14,8 @@ if (stripos($contentType, 'application/json') === false) {
 $json = file_get_contents('php://input');
 
 $datos = json_decode($json, true);
+/*var_dump($datos);
+die;*/
 
 try {
     json_decode(
@@ -62,6 +64,17 @@ if (mb_strlen($nombre) < 2 || mb_strlen($nombre) > 80) {
         'ok' => false,
         'datos' => 'Nombre inválido'
     ]);
+    exit();
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(422);
+
+    echo json_encode([
+        'ok' => false,
+        'datos' => 'Email inválido'
+    ]);
+    exit();
 }
 
 if (mb_strlen($email) > 120) {
@@ -71,6 +84,7 @@ if (mb_strlen($email) > 120) {
         'ok' => false,
         'datos' => 'E-mail inválido'
     ]);
+    exit();
 }
 
 http_response_code(200);

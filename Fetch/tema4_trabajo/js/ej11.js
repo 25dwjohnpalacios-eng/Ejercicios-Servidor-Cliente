@@ -3,14 +3,15 @@ const formulario = document.getElementById("formulario");
 formulario.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const datos = new FormData(formulario);
+  const nombre = document.getElementById("nombre").value;
+  const email = document.getElementById("email").value;
 
   const r = await fetch("api/eco-json.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      nombre: "Ana",
-      email: "ana@example.com",
+      nombre: nombre,
+      email: email,
     }),
   });
   const cuerpo = await r.json();
