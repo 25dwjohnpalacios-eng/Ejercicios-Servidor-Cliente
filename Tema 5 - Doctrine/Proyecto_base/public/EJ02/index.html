@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="equipo.js"></script>
+</head>
+
+<body>
+    <hr>
+
+    <h1>Buscar equipo por ID</h1>
+
+    <form id="buscar">
+
+        <label>ID del equipo:</label>
+
+        <input type="number" name="id" min="1" required>
+
+        <button type="submit">Buscar equipo</button>
+
+    </form>
+
+    <!-- Mostramos los mensajes de la búsqueda -->
+    <p id="estadoBuscar" role="status"></p>
+
+    <!-- Mostramos los datos del equipo -->
+    <div id="resultado"></div>
+</body>
+
+</html>

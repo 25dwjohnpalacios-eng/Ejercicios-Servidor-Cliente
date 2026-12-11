@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crear equipo</title>
+    <script defer src="equipos.js"></script>
+</head>
+
+<body>
+
+    <h1>Crear equipo</h1>
+
+    <form id="insertar">
+
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+        <br><br>
+
+        <label>Año de fundación:</label>
+        <input type="number" name="fundacion" min="1" required>
+        <br><br>
+
+        <label>Número de socios:</label>
+        <input type="number" name="socios" min="0" required>
+        <br><br>
+
+        <label>Ciudad:</label>
+        <input type="text" name="ciudad" required>
+        <br><br>
+
+        <button type="submit">Crear equipo</button>
+
+    </form>
+
+    <!-- Aquí mostraremos el resultado -->
+    <p id="estado" role="status"></p>
+
+</body>
+
+</html>
